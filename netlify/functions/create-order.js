@@ -116,7 +116,7 @@ async function sendConfirmationEmail(order) {
               </p>
               <p style="margin:0;color:#fff1dc;font-size:16px;line-height:1.8;">
                 Total: <strong>\$27.00</strong><br>
-                Please send your e-transfer before pickup or upon arrival to:
+                Please send your e-transfer before pickup to:
               </p>
               <p style="margin:12px 0 0;color:#ffcf9d;font-size:22px;font-weight:bold;">
                 samirfa99@gmail.com
