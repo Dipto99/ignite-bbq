@@ -7,19 +7,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="order-page">
-<a href="index.html?skipIntro=true" class="back-link">← Back to home</a>
-
   <main class="order-screen">
-    <a href="index.html" class="back-link">← Back to home</a>
+    <a href="index.html?skipIntro=true" class="back-link">← Back to home</a>
 
     <section class="order-card">
-    <div class="order-fire-bg"></div>
+      <div class="order-fire-bg"></div>
       <img src="logo.png" alt="Ignite BBQ Logo" class="order-logo" />
 
-      <p class="eyebrow">Saturday Pickup</p>
+      <p class="eyebrow">Saturday Pickup 11 AM - 5 PM</p>
       <h1>Book Your BBQ Plate</h1>
       <p class="order-subtitle">
-        Ribs, herb roasted potatoes, and seasonal salad.
+        Reserve your plate now and receive a confirmation email with your order number and payment instructions.
       </p>
 
       <p class="capacity-line">
@@ -28,10 +26,6 @@
 
       <p id="soldOutMessage" class="sold-out hidden">
         Sold out for this week. Please check again next order window.
-      </p>
-
-      <p id="canceledMessage" class="sold-out hidden">
-        Payment was canceled. Your spot was not booked — feel free to try again below.
       </p>
 
       <p id="orderErrorMessage" class="sold-out hidden"></p>
@@ -47,39 +41,28 @@
           <input type="email" id="customerEmail" required />
         </label>
 
-        <label>
-          Pickup Time
-          <select id="pickupTime" required>
-            <option value="">Choose a time</option>
-            <option>1:00 PM</option>
-            <option>2:00 PM</option>
-            <option>3:00 PM</option>
-            <option>4:00 PM</option>
-            <option>5:00 PM</option>
-            <option>6:00 PM</option>
-          </select>
-        </label>
-
         <div class="price-box">
           <span>Total</span>
-          <strong>$25.00</strong>
+          <strong>$27.00</strong>
         </div>
 
-        <button type="submit" class="submit-order" id="submitOrderBtn">Pay & Book Order</button>
-        <p class="small-note" style="margin-top: 10px;">You'll be taken to a secure Stripe checkout page to pay. Your spot is booked the moment payment goes through.</p>
+        <p class="small-note" style="margin-top: -4px;">
+          Please send your e-transfer to <strong>samirfa99@gmail.com</strong> before pickup or upon arrival.
+        </p>
+
+        <button type="submit" class="submit-order" id="submitOrderBtn">Place Order</button>
+
+        <p class="small-note" style="margin-top: 10px;">
+          You’ll receive a confirmation email with your order number and payment reminder.
+        </p>
       </form>
 
-      <div id="pendingBox" class="confirmation hidden">
-        <h2>Confirming your payment…</h2>
-        <p class="small-note">This only takes a couple of seconds. Please don't close this page.</p>
-      </div>
-
       <div id="confirmationBox" class="confirmation hidden">
-        <h2>Order booked & paid 🔥</h2>
+        <h2>Order confirmed 🔥</h2>
         <p>Your order number is:</p>
         <strong id="orderNumber"></strong>
         <p class="small-note">
-          A confirmation email is on its way to you.
+          Check your email for your receipt and e-transfer instructions.
         </p>
       </div>
     </section>

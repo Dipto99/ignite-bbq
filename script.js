@@ -115,14 +115,15 @@ function runBurnTransition(startX, startY, revealAction) {
 /* INTRO */
 
 const intro = document.getElementById("intro");
+const params = new URLSearchParams(window.location.search);
+const skipIntro = params.get("skipIntro") === "true";
+const introSeen = sessionStorage.getItem("igniteIntroSeen") === "true";
 
-const skipIntro = new URLSearchParams(window.location.search).get("skipIntro") === "true";
-
-if (intro && skipIntro) {
+if (intro && (skipIntro || introSeen)) {
   intro.style.display = "none";
 }
 
-if (intro && !skipIntro) {
+if (intro && !skipIntro && !introSeen) {
   intro.innerHTML = `
     <div class="ignite-intro">
       <div class="ignite-ring"></div>
@@ -135,6 +136,7 @@ if (intro && !skipIntro) {
   `;
 
   intro.addEventListener("click", (e) => {
+    sessionStorage.setItem("igniteIntroSeen", "true");
     runBurnTransition(e.clientX, e.clientY, () => {
       intro.style.display = "none";
     });
@@ -155,25 +157,6 @@ if (burgerBtn && mobileNav) {
   });
 }
 
-if (mobileHours) {
-  mobileHours.addEventListener("click", () => {
-    const hours = document.getElementById("hours");
-    if (hours) hours.classList.add("active");
-
-    mobileNav.classList.remove("active");
-    burgerBtn.classList.remove("active");
-  });
-}
-
-if (mobileMenu) {
-  mobileMenu.addEventListener("click", () => {
-    if (menuPage) menuPage.classList.add("active");
-
-    mobileNav.classList.remove("active");
-    burgerBtn.classList.remove("active");
-  });
-}
-
 /* LOGO PANELS */
 
 const logoButtons = document.querySelectorAll(".logo-click");
@@ -184,6 +167,25 @@ const panelBackButtons = document.querySelectorAll(".panel-back");
 const menuPage = document.getElementById("menuPage");
 const menuBack = document.getElementById("menuBack");
 const logoCard = document.querySelector(".logo-card");
+
+if (mobileHours) {
+  mobileHours.addEventListener("click", () => {
+    const hours = document.getElementById("hours");
+    if (hours) hours.classList.add("active");
+
+    if (mobileNav) mobileNav.classList.remove("active");
+    if (burgerBtn) burgerBtn.classList.remove("active");
+  });
+}
+
+if (mobileMenu) {
+  mobileMenu.addEventListener("click", () => {
+    if (menuPage) menuPage.classList.add("active");
+
+    if (mobileNav) mobileNav.classList.remove("active");
+    if (burgerBtn) burgerBtn.classList.remove("active");
+  });
+}
 
 logoButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -240,10 +242,8 @@ document.addEventListener("keydown", (e) => {
 const spotsLeft = document.getElementById("spotsLeft");
 const orderForm = document.getElementById("orderForm");
 const confirmationBox = document.getElementById("confirmationBox");
-const pendingBox = document.getElementById("pendingBox");
 const orderNumber = document.getElementById("orderNumber");
 const soldOutMessage = document.getElementById("soldOutMessage");
-const canceledMessage = document.getElementById("canceledMessage");
 const orderErrorMessage = document.getElementById("orderErrorMessage");
 const submitOrderBtn = document.getElementById("submitOrderBtn");
 
@@ -293,16 +293,15 @@ if (orderForm) {
     const payload = {
       name: document.getElementById("customerName")?.value.trim(),
       email: document.getElementById("customerEmail")?.value.trim(),
-      pickupTime: document.getElementById("pickupTime")?.value,
     };
 
     if (submitOrderBtn) {
       submitOrderBtn.disabled = true;
-      submitOrderBtn.textContent = "Redirecting to payment…";
+      submitOrderBtn.textContent = "Placing order…";
     }
 
     try {
-      const res = await fetch("/.netlify/functions/create-checkout-session", {
+      const res = await fetch("/.netlify/functions/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -315,90 +314,39 @@ if (orderForm) {
         return;
       }
 
-      if (!res.ok || !data.checkoutUrl) {
+      if (!res.ok || !data.orderNumber) {
         showOrderError(data.error || "Something went wrong. Please try again.");
         return;
       }
 
-      // Send the customer to Stripe's secure checkout page. The booking
-      // itself only gets saved once they've actually paid.
-      window.location.href = data.checkoutUrl;
-    } catch (err) {
-      console.error("Checkout redirect failed:", err);
-      showOrderError("Couldn't reach the server. Please check your connection and try again.");
-    } finally {
-      if (submitOrderBtn) {
-        submitOrderBtn.disabled = false;
-        submitOrderBtn.textContent = "Pay & Book Order";
-      }
-    }
-  });
-}
-
-/* Handle returning from Stripe checkout (success or canceled) */
-
-if (orderForm) {
-  const params = new URLSearchParams(window.location.search);
-  const paymentSuccess = params.get("success") === "true";
-  const paymentCanceled = params.get("canceled") === "true";
-  const sessionId = params.get("session_id");
-
-  if (paymentCanceled && canceledMessage) {
-    canceledMessage.classList.remove("hidden");
-  }
-
-  if (paymentSuccess && sessionId) {
-    orderForm.classList.add("hidden");
-    if (pendingBox) pendingBox.classList.remove("hidden");
-    pollOrderStatus(sessionId);
-  }
-}
-
-async function pollOrderStatus(sessionId, attempt = 1) {
-  const MAX_ATTEMPTS = 15;
-
-  try {
-    const res = await fetch(
-      `/.netlify/functions/get-order-status?session_id=${encodeURIComponent(sessionId)}`
-    );
-    const data = await res.json();
-
-    if (res.ok && data.status === "confirmed") {
-      if (pendingBox) pendingBox.classList.add("hidden");
+      if (orderForm) orderForm.classList.add("hidden");
       if (confirmationBox) confirmationBox.classList.remove("hidden");
       if (orderNumber) orderNumber.textContent = data.orderNumber;
       if (spotsLeft && typeof data.spotsLeft === "number") {
         spotsLeft.textContent = data.spotsLeft;
       }
-      return;
+    } catch (err) {
+      console.error("Create order failed:", err);
+      showOrderError("Couldn't reach the server. Please check your connection and try again.");
+    } finally {
+      if (submitOrderBtn) {
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = "Place Order";
+      }
     }
-  } catch (err) {
-    console.error("Could not check order status:", err);
-  }
-
-  if (attempt < MAX_ATTEMPTS) {
-    setTimeout(() => pollOrderStatus(sessionId, attempt + 1), 2000);
-  } else if (pendingBox) {
-    pendingBox.innerHTML =
-      "<h2>Still confirming…</h2><p class=\"small-note\">Your payment went through, but this is taking longer than expected. Check your email for confirmation, or refresh this page in a minute.</p>";
-  }
+  });
 }
+
 /* SIDE LABEL BUTTONS */
 
 const cueButtons = document.querySelectorAll(".cue-button");
 
 cueButtons.forEach((button) => {
-
   button.addEventListener("click", () => {
-
     const panelId = button.dataset.panel;
 
     if (panelId === "menu") {
-
-      if (menuPage) {
-        menuPage.classList.add("active");
-      }
-
+      if (menuPage) menuPage.classList.add("active");
       return;
     }
 
@@ -409,7 +357,5 @@ cueButtons.forEach((button) => {
     if (selectedPanel) {
       selectedPanel.classList.add("active");
     }
-
   });
-
 });

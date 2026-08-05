@@ -173,7 +173,7 @@
                 <td>${escapeHtml(o.orderNumber)}</td>
                 <td>${escapeHtml(o.name)}</td>
                 <td>${escapeHtml(o.email)}</td>
-                <td>${escapeHtml(o.pickupTime)}</td>
+                <td>${escapeHtml(o.pickupTime || "—")}</td>
                 <td>${o.paid ? "✅ Paid" : "—"}</td>
                 <td>${new Date(o.createdAt).toLocaleString()}</td>
               </tr>`
