@@ -3,221 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orders | Ignite BBQ Admin</title>
+  <title>Admin | Ignite BBQ</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .admin-wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 60px 24px 100px;
-    }
-    .admin-login {
-      max-width: 380px;
-      margin: 120px auto;
-      background: rgba(12, 5, 2, 0.92);
-      border: 1px solid rgba(255, 112, 28, 0.38);
-      border-radius: 20px;
-      padding: 32px;
-      text-align: center;
-    }
-    .admin-login input {
-      width: 100%;
-      padding: 12px 14px;
-      margin: 16px 0;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 122, 26, 0.35);
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff1dc;
-      font: inherit;
-    }
-    .admin-login button, .admin-refresh {
-      padding: 12px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 145, 71, 0.22);
-      background: linear-gradient(180deg, #d14d16, #8d2407);
-      color: #fff4e8;
-      font: inherit;
-      cursor: pointer;
-    }
-    .admin-error {
-      color: #ff9b4a;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 24px;
-      background: rgba(12, 5, 2, 0.7);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 122, 26, 0.18);
-      font-size: 0.92rem;
-    }
-    th {
-      color: #ff9b4a;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-size: 0.78rem;
-    }
-    .batch-heading {
-      margin-top: 40px;
-      color: #f4d09a;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .hidden { display: none; }
+    .admin-wrap { max-width: 1200px; margin: 0 auto; padding: 60px 24px 100px; }
+    .admin-login { max-width: 400px; margin: 14vh auto; padding: 36px; border: 1px solid var(--line); border-top: 3px solid var(--ember); background: var(--char-2); }
+    .admin-login input { width: 100%; margin: 18px 0; padding: 14px; font: inherit; color: var(--bone); background: rgba(0,0,0,.35); border: 0; border-bottom: 1px solid rgba(243,230,211,.28); }
+    .admin-error { color: #ff8a6a; margin-top: 12px; }
+    .tabs { display: flex; gap: 10px; margin: 28px 0; flex-wrap: wrap; }
+    .tabs button[aria-selected="true"] { background: var(--ember); color: #160a04; border-color: var(--ember); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-family: var(--font-cond); letter-spacing: .16em; text-transform: uppercase; font-size: .75rem; color: var(--ember); }
+    td.details { max-width: 320px; white-space: pre-wrap; color: var(--bone-dim); }
+    td a { color: var(--amber); }
+    .table-scroll { overflow-x: auto; }
+    .batch-heading { margin: 36px 0 10px; font-family: var(--font-display); font-size: 1.8rem; }
+    .muted { color: var(--ash); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
-<body class="order-page">
-
+<body>
   <div id="adminLogin" class="admin-login">
-    <h2>Admin Login</h2>
-    <p style="margin-top:10px; color:#caa77c;">Enter your admin key to view orders.</p>
-    <input type="password" id="adminKeyInput" placeholder="Admin key" />
-    <br />
-    <button id="adminLoginBtn">View Orders</button>
-    <p id="adminLoginError" class="admin-error hidden"></p>
+    <h1 class="display-sm">Admin Login</h1>
+    <p class="muted" style="margin-top:10px;">Enter your admin key to see booking inquiries.</p>
+    <label class="sr-only" for="adminKeyInput">Admin key</label>
+    <input type="password" id="adminKeyInput" placeholder="Admin key" autocomplete="current-password" />
+    <button class="btn btn-fire btn-block" id="adminLoginBtn" type="button">Sign in</button>
+    <p id="adminLoginError" class="admin-error" hidden></p>
   </div>
 
-  <main id="adminWrap" class="admin-wrap hidden">
-    <p style="color:#caa77c; margin-bottom: 8px;">Only orders that have actually been paid for show up here. Spots free up automatically every week.</p>
+  <main id="adminWrap" class="admin-wrap" hidden>
     <div class="top-row">
-      <h1>Ignite BBQ — Orders</h1>
-      <div>
-        <label style="margin-right: 14px; color:#caa77c;">
-          <input type="checkbox" id="showAllToggle" /> Show all weeks
-        </label>
-        <button class="admin-refresh" id="refreshBtn">Refresh</button>
-      </div>
+      <h1 class="display-md">Ignite BBQ Admin</h1>
+      <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">Refresh</button>
     </div>
-    <div id="ordersContainer"></div>
+    <div class="tabs" role="tablist">
+      <button class="btn btn-ghost btn-sm" role="tab" aria-selected="true" data-view="inquiries" type="button">Event inquiries</button>
+      <button class="btn btn-ghost btn-sm" role="tab" aria-selected="false" data-view="orders" type="button">Old website orders (v1)</button>
+    </div>
+    <div id="content" aria-live="polite"></div>
   </main>
 
   <script>
-    const loginBox = document.getElementById("adminLogin");
-    const wrap = document.getElementById("adminWrap");
-    const keyInput = document.getElementById("adminKeyInput");
-    const loginBtn = document.getElementById("adminLoginBtn");
-    const loginError = document.getElementById("adminLoginError");
-    const ordersContainer = document.getElementById("ordersContainer");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const showAllToggle = document.getElementById("showAllToggle");
-
+    const $ = (s) => document.querySelector(s);
     let adminKey = "";
+    let view = "inquiries";
 
-    async function loadOrders() {
-      loginError.classList.add("hidden");
-      ordersContainer.innerHTML = "<p>Loading…</p>";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-      const showAll = showAllToggle.checked;
-      const url = `/.netlify/functions/get-orders${showAll ? "?all=true" : ""}`;
-
+    async function load() {
+      const content = $("#content");
+      content.innerHTML = '<p class="muted">Loading…</p>';
+      const fn = view === "inquiries" ? "get-inquiries" : "get-orders";
       try {
-        const res = await fetch(url, {
-          headers: { "x-admin-key": adminKey },
-        });
-
+        const res = await fetch("/.netlify/functions/" + fn, { headers: { "x-admin-key": adminKey } });
         let data;
-        try {
-          data = await res.json();
-        } catch {
-          // The response wasn't JSON at all — usually means the function
-          // itself couldn't be reached (e.g. a 404 page came back instead).
-          throw new Error(
-            `Unexpected response from the server (status ${res.status}). The get-orders function may not be deployed.`
-          );
-        }
-
+        try { data = await res.json(); } catch { throw new Error("Unexpected response (status " + res.status + "). Is the site deployed on Netlify?"); }
         if (!res.ok) {
-          loginBox.classList.remove("hidden");
-          wrap.classList.add("hidden");
-          loginError.textContent = data.detail ? `${data.error} (${data.detail})` : (data.error || "Could not load orders.");
-          loginError.classList.remove("hidden");
-          return;
+          if (res.status === 401 || res.status === 500) return showLogin(data.error || "Could not sign in.");
+          throw new Error(data.error || "Could not load data.");
         }
-
-        loginBox.classList.add("hidden");
-        wrap.classList.remove("hidden");
-        renderBatches(data.batches, data.maxBookings);
+        $("#adminLogin").hidden = true;
+        $("#adminWrap").hidden = false;
+        content.innerHTML = view === "inquiries" ? renderInquiries(data.inquiries) : renderOrders(data.batches);
       } catch (err) {
-        console.error("Admin loadOrders failed:", err);
-        loginBox.classList.remove("hidden");
-        wrap.classList.add("hidden");
-        loginError.textContent = err.message || "Could not reach the server.";
-        loginError.classList.remove("hidden");
+        if ($("#adminWrap").hidden) showLogin(err.message);
+        else content.innerHTML = '<p class="admin-error">' + esc(err.message) + "</p>";
       }
     }
 
-    function renderBatches(batches, maxBookings) {
-      if (!batches || batches.length === 0) {
-        ordersContainer.innerHTML = "<p>No orders yet.</p>";
-        return;
-      }
-
-      ordersContainer.innerHTML = batches
-        .map((batch) => {
-          const rows = batch.orders
-            .map(
-              (o) => `
-              <tr>
-                <td>${escapeHtml(o.orderNumber)}</td>
-                <td>${escapeHtml(o.name)}</td>
-                <td>${escapeHtml(o.email)}</td>
-                <td>${escapeHtml(o.pickupTime || "—")}</td>
-                <td>${o.paid ? "✅ Paid" : "—"}</td>
-                <td>${new Date(o.createdAt).toLocaleString()}</td>
-              </tr>`
-            )
-            .join("");
-
-          const capacityLabel = maxBookings
-            ? `${batch.orders.length} of ${maxBookings} spots booked`
-            : `${batch.orders.length} order(s)`;
-
-          return `
-            <h3 class="batch-heading">Pickup ${escapeHtml(batch.pickupDate)} — ${capacityLabel}</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Order #</th><th>Name</th><th>Email</th><th>Pickup Time</th><th>Paid</th><th>Booked At</th>
-                </tr>
-              </thead>
-              <tbody>${rows || `<tr><td colspan="6">No orders yet.</td></tr>`}</tbody>
-            </table>
-          `;
-        })
-        .join("");
+    function showLogin(msg) {
+      $("#adminLogin").hidden = false;
+      $("#adminWrap").hidden = true;
+      const e = $("#adminLoginError");
+      e.textContent = msg;
+      e.hidden = false;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    function renderInquiries(list) {
+      if (!list || !list.length) return '<p class="muted">No event inquiries yet.</p>';
+      const rows = list.map((q) => `
+        <tr>
+          <td>${esc(new Date(q.createdAt).toLocaleString())}<br><span class="muted">${esc(q.reference)}</span></td>
+          <td>${esc(q.name)}<br><a href="mailto:${esc(q.email)}">${esc(q.email)}</a><br><a href="tel:${esc(q.phone)}">${esc(q.phone)}</a></td>
+          <td>${esc(q.eventType)}</td>
+          <td>${esc(q.eventDate)}</td>
+          <td>${esc(q.location)}</td>
+          <td>${esc(q.guestCount)}</td>
+          <td class="details">${esc(q.details || "")}</td>
+        </tr>`).join("");
+      return `<p class="muted">${list.length} inquir${list.length === 1 ? "y" : "ies"}, newest first.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Received</th><th>Contact</th><th>Event</th><th>Date</th><th>Location</th><th>Guests</th><th>Details</th></tr></thead>
+          <tbody>${rows}</tbody></table></div>`;
     }
 
-    loginBtn.addEventListener("click", () => {
-      adminKey = keyInput.value.trim();
-      if (!adminKey) return;
-      loadOrders();
-    });
+    function renderOrders(batches) {
+      if (!batches || !batches.length) return '<p class="muted">No orders from the old ordering system.</p>';
+      return '<p class="muted">Read-only records from the old online ordering system. New orders now come through Instagram.</p>' +
+        batches.map((b) => `
+          <h2 class="batch-heading">Pickup ${esc(b.pickupDate)} (${b.orders.length})</h2>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Order #</th><th>Name</th><th>Email</th><th>Paid</th><th>Booked</th></tr></thead>
+            <tbody>${b.orders.map((o) => `<tr><td>${esc(o.orderNumber)}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${o.paid ? "Yes" : "No"}</td><td>${esc(new Date(o.createdAt).toLocaleString())}</td></tr>`).join("")}</tbody>
+          </table></div>`).join("");
+    }
 
-    keyInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") loginBtn.click();
+    $("#adminLoginBtn").addEventListener("click", () => {
+      adminKey = $("#adminKeyInput").value.trim();
+      if (adminKey) load();
     });
-
-    refreshBtn.addEventListener("click", loadOrders);
-    showAllToggle.addEventListener("change", loadOrders);
+    $("#adminKeyInput").addEventListener("keydown", (e) => e.key === "Enter" && $("#adminLoginBtn").click());
+    $("#refreshBtn").addEventListener("click", load);
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.view;
+      document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      load();
+    }));
   </script>
 </body>
 </html>

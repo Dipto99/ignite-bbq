@@ -4,3 +4,14 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Old ordering page now forwards to Instagram (order.html also does this).
+[[redirects]]
+  from = "/order"
+  to = "https://www.instagram.com/ignitebbq.26/"
+  status = 301
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

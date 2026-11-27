@@ -3,201 +3,447 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ignite BBQ</title>
+  <title>Ignite BBQ | Smokehouse BBQ Catering for Events &amp; Private Parties</title>
+  <meta name="description" content="Ignite BBQ brings real-fire smokehouse BBQ to festivals, markets, private parties, corporate and community events, with a menu built around your event. Order through Instagram or book us." />
+  <meta name="theme-color" content="#0b0908" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ignite BBQ | Real Flavor. Real Fire." />
+  <meta property="og:description" content="Smokehouse BBQ catering built around your event. Order through Instagram or book us for your next event." />
+  <meta property="og:image" content="images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ignite BBQ</title>
-<link
-  rel="preconnect"
-  href="https://fonts.googleapis.com"
-/>
+  <link rel="apple-touch-icon" href="images/logo-180.png" />
 
-<link
-  rel="preconnect"
-  href="https://fonts.gstatic.com"
-  crossorigin
-/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
 
-<link
-  href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-  rel="stylesheet"
-/>
+  <link rel="preload" as="image" href="images/hero/rack-whole-1240.webp" media="(min-width: 900px)" />
+  <link rel="preload" as="image" href="images/hero/rack-whole-760.webp" media="(max-width: 899px)" />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Ignite BBQ",
+    "slogan": "Real Flavor. Real Fire.",
+    "servesCuisine": "Barbecue",
+    "email": "ignitebbq.sf@gmail.com",
+    "sameAs": ["https://www.instagram.com/ignitebbq.26/"]
+  }
+  </script>
 </head>
 <body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div id="intro" class="intro-screen">
-    <div class="match-scene">
-      <div class="strike-line"></div>
-
-<img src="match.png" alt="Lit match" class="match-image" />
-
-      <p class="intro-text">Click to strike</p>
+  <!-- Intro: "strike the match" (shown once per visit, skipped for reduced motion) -->
+  <div id="intro" class="intro-screen" role="button" tabindex="0" aria-label="Enter the site">
+    <div class="ignite-intro">
+      <div class="ignite-ring" aria-hidden="true"></div>
+      <img src="logo.png" alt="" class="intro-logo" width="160" height="160" />
+      <div class="ignite-title">Click To Ignite</div>
+      <div class="ignite-sub">Enter the smokehouse</div>
     </div>
+    <button type="button" class="intro-skip">Skip</button>
   </div>
 
-  <main class="site-shell">
-<button class="burger-btn" id="burgerBtn" aria-label="Open mobile menu">
-  <span></span>
-  <span></span>
-  <span></span>
-</button>
+  <!-- Header / navigation -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand" aria-label="Ignite BBQ, back to top">
+      <img src="logo.png" alt="" width="44" height="44" />
+      <span>Ignite BBQ</span>
+    </a>
 
-<nav class="mobile-nav" id="mobileNav">
-  <button id="mobileHours">Hours & Catering</button>
-  <button id="mobileMenu">Menu</button>
-  <a href="order.html">Order Now</a>
-  <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener">@ignitebbq.26</a>
-</nav>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#book">Book Us</a>
+      <a href="#contact" class="nav-contact">Contact</a>
+      <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-fire btn-sm" target="_blank" rel="noopener" data-ig-link>
+        <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+        Order Now
+        <span class="sr-only">(opens Instagram in a new tab)</span>
+      </a>
+    </nav>
 
-<div class="social-corner">
-  <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener">
-    Instagram: @ignitebbq.26
-  </a>
+    <button class="burger-btn" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
 
-<div class="qr-box">
-  <img src="qr-code.png" alt="Ignite BBQ Instagram QR code" />
-</div>
-</div>
-    <section class="hero">
-      <div class="smoke-layer"></div>
-      <div class="ember ember-1"></div>
-      <div class="ember ember-2"></div>
-      <div class="ember ember-3"></div>
-      <div class="ember ember-4"></div>
+  <main id="main">
 
-      <p class="eyebrow">Real Flavor. Real Fire.</p>
+    <!-- 1. CINEMATIC HERO: scroll-driven rib sequence -->
+    <section class="rib-stage" id="top" aria-label="Ignite BBQ introduction">
+      <div class="rib-sticky">
+        <canvas id="ribCanvas" class="rib-canvas" aria-hidden="true"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
 
-      <div class="logo-zone">
-<button class="side-cue cue-left cue-button" data-panel="hours">
-  <span>Hours</span>
-  <small>click left side</small>
-</button>
-
-        <div class="logo-card">
-          <button class="logo-click left-click" data-panel="hours" aria-label="Open hours"></button>
-          <button class="logo-click right-click" data-panel="menu" aria-label="Open menu"></button>
-          <img src="logo.png" alt="Ignite BBQ Logo" class="main-logo" />
+        <div class="stage-copy is-active" data-phase="0">
+          <p class="kicker">Smokehouse BBQ &amp; catering</p>
+          <h1 class="display">Real Flavor.<br /><em>Real Fire.</em></h1>
+          <div class="hero-ctas">
+            <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-fire" target="_blank" rel="noopener" data-ig-link>
+              <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+              Order Through Instagram
+            </a>
+            <a href="#book" class="btn btn-ghost">Book Us for Your Event</a>
+          </div>
+          <p class="scroll-cue" aria-hidden="true"><span></span>Scroll</p>
         </div>
 
-<button class="side-cue cue-right cue-button" data-panel="menu">
-  <span>Menu</span>
-  <small>click right side</small>
-</button>
+        <div class="stage-copy stage-copy--split" data-phase="1" aria-hidden="true">
+          <div>
+            <p class="kicker">Rib by rib</p>
+            <h2 class="display-md">Sauce. Spice. Smoke.</h2>
+          </div>
+          <p>Beef back ribs, smoked low and slow, braised in rich beef stock and glazed with our house-made BBQ sauce.</p>
+        </div>
+
+        <div class="stage-copy stage-copy--final" data-phase="2" aria-hidden="true">
+          <p class="kicker">Hungry yet?</p>
+          <h2 class="display-md">Come get some.</h2>
+          <div class="hero-ctas">
+            <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-fire" target="_blank" rel="noopener" data-ig-link tabindex="-1">
+              <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+              Order Through Instagram
+            </a>
+            <a href="#book" class="btn btn-ghost" tabindex="-1">Book Us</a>
+          </div>
+          <p class="fine">Follow us on Instagram for food availability, upcoming events and ordering inquiries.</p>
+        </div>
+
+        <div class="stage-progress" aria-hidden="true"><span id="stageProgress"></span></div>
       </div>
-
-      <p class="logo-hint">Tap each side of the logo to open the smokehouse details.</p>
-
-      <a href="order.html" class="order-link">Order Now</a>
-
-  <div class="flames">
-    <div class="flame flame-a"></div>
-    <div class="flame flame-b"></div>
-    <div class="flame flame-c"></div>
-  </div>
-</div>
     </section>
 
-    <aside class="info-panel panel-left" id="hours">
-<div class="panel-topbar">
-  <button class="panel-back">← Back</button>
-  <button class="panel-close" aria-label="Close panel">×</button>
-</div>
-      <p class="panel-kicker">Ignite BBQ</p>
-      <h2>Hours</h2>
+    <!-- 2. BRAND INTRODUCTION -->
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="kicker">About Us</p>
+          <h2 class="display-lg" id="aboutTitle">Smoke is the<br />main ingredient.</h2>
+          <p class="lede">Ignite BBQ is a smokehouse built around one idea: real flavor comes from real fire, served the way your event needs it.</p>
+          <p>We've fired up the smoker at expos, markets and community events, and we cater private parties and corporate gatherings. Tell us your crowd, your space and your budget, and we'll shape the menu, portions and setup around you. Everything on the plate, from the BBQ sauce to the dressings, is made in-house.</p>
+          <ul class="about-facts">
+            <li><strong>Low &amp; slow</strong><span>Smoked, then braised</span></li>
+            <li><strong>House-made</strong><span>Sauce, aioli, dressing</span></li>
+            <li><strong>Built for you</strong><span>Menus shaped to your event</span></li>
+          </ul>
+        </div>
+        <figure class="about-media reveal reveal--image">
+          <img src="images/gallery-slicing-1600.webp"
+               srcset="images/gallery-slicing-800.webp 800w, images/gallery-slicing-1600.webp 1600w"
+               sizes="(max-width: 900px) 100vw, 50vw"
+               width="1800" height="1200" loading="lazy" decoding="async"
+               alt="Slicing a bark-crusted rack of beef back ribs" />
+          <figcaption>Every rack, sliced by hand.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <div class="info-block">
-        <h3>Orders Open</h3>
-        <p>Sunday midnight to Wednesday midnight</p>
+    <!-- 3. SIGNATURE SHOWCASE (not a menu: no prices, no cart) -->
+    <section class="signature section" id="signature" aria-labelledby="signatureTitle">
+      <div class="signature-head reveal">
+        <p class="kicker">A taste of what we do</p>
+        <h2 class="display-lg" id="signatureTitle">Crowd favourites.</h2>
+        <p class="signature-sub">A few dishes people keep coming back for. Think of them as a starting point: every menu we cook is built around your event.</p>
       </div>
 
-      <div class="info-block">
-        <h3>Pickup</h3>
-        <p>Saturday</p>
-        <p>1:00 PM – 6:00 PM</p>
-      </div>
-
-      <div class="info-block">
-        <h3>Catering</h3>
-        <p>Please email</p>
-        <a href="mailto:ignitebbq.sf@gmail.com">ignitebbq.sf@gmail.com</a>
-      </div>
-    </aside>
-
- <section class="menu-page" id="menuPage">
-  <button class="menu-back" id="menuBack">← Back</button>
-
-  <div class="menu-page-inner">
-    <p class="panel-kicker">This Week</p>
-    <h2>Ignite BBQ Menu</h2>
-
-    <div class="menu-grid">
-
-      <!-- MAIN (featured / centered) -->
-      <div class="menu-card menu-card--featured">
-        <div class="menu-img">
-          <img src="main-plate.jpg" alt="Smoked ribs plate with potatoes, slaw and BBQ sauce" loading="lazy">
+      <div class="signature-wrap">
+        <div class="signature-visual reveal reveal--image" aria-hidden="true">
+          <img class="sig-img is-active" data-sig="0" src="images/gallery-board-1600.webp" srcset="images/gallery-board-800.webp 800w, images/gallery-board-1600.webp 1277w" sizes="(max-width: 900px) 100vw, 55vw" width="1277" height="1800" loading="lazy" decoding="async" alt="" />
+          <img class="sig-img" data-sig="1" src="images/potatoes-1600.webp" srcset="images/potatoes-800.webp 800w, images/potatoes-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1800" height="1013" loading="lazy" decoding="async" alt="" />
+          <img class="sig-img" data-sig="2" src="images/salad-1600.webp" srcset="images/salad-800.webp 800w, images/salad-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1800" height="1013" loading="lazy" decoding="async" alt="" />
+          <img class="sig-img" data-sig="3" src="images/gallery-plating-1600.webp" srcset="images/gallery-plating-800.webp 800w, images/gallery-plating-1600.webp 1200w" sizes="(max-width: 900px) 100vw, 55vw" width="1200" height="1800" loading="lazy" decoding="async" alt="" />
         </div>
 
-        <h3>Beef Back Ribs</h3>
-        <p>Tender, juicy ribs smoked and braised in rich beef stock, finished with a glaze of our house-made BBQ sauce.</p>
+        <div class="signature-list" role="tablist" aria-label="Example dishes">
+          <button class="sig-item is-active" role="tab" aria-selected="true" data-sig="0" type="button">
+            <span class="sig-num">01</span>
+            <span class="sig-name">Beef Back Ribs</span>
+            <span class="sig-desc">Tender, juicy ribs smoked and braised in rich beef stock, finished with a glaze of our house-made BBQ sauce.</span>
+          </button>
+          <button class="sig-item" role="tab" aria-selected="false" data-sig="1" type="button" tabindex="-1">
+            <span class="sig-num">02</span>
+            <span class="sig-name">Herb Roasted Potatoes</span>
+            <span class="sig-desc">Well-seasoned potatoes tossed in a fresh herb medley, served with grilled scallion aioli.</span>
+          </button>
+          <button class="sig-item" role="tab" aria-selected="false" data-sig="2" type="button" tabindex="-1">
+            <span class="sig-num">03</span>
+            <span class="sig-name">Seasonal Salad</span>
+            <span class="sig-desc">Bright and crunchy, dressed with our house-made Asian dressing to cut through the richness.</span>
+          </button>
+          <button class="sig-item sig-item--more" role="tab" aria-selected="false" data-sig="3" type="button" tabindex="-1">
+            <span class="sig-num">+</span>
+            <span class="sig-name">Your Menu, Your Way</span>
+            <span class="sig-desc">Different cuts, more sides, bigger spreads, dietary swaps, a full buffet or grab-and-go plates. If it belongs on a smoker, we can build it into your event.</span>
+          </button>
+        </div>
       </div>
 
-      <!-- SIDE -->
-      <div class="menu-card">
-        <div class="menu-img">
-          <img src="potatoes.jpg" alt="Herb roasted potatoes" loading="lazy">
+      <div class="ig-strip reveal">
+        <p>Craving something you don't see here? Message us on Instagram and we'll tell you what's firing next, or what we can cook up for you.</p>
+        <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-fire" target="_blank" rel="noopener" data-ig-link>
+          <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+          Order Through Instagram
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- EVENTS WE'VE DONE (edit pastEvents in site-config.js) -->
+    <section class="events section" id="events" aria-labelledby="eventsTitle">
+      <div class="events-head reveal">
+        <p class="kicker">On the road</p>
+        <h2 class="display-lg" id="eventsTitle">Where we've fired up.</h2>
+        <p class="events-sub">From card and toy expos to community markets, we've brought the smoker to crowds across the GTA. Here are some of the events and organizers we've cooked with.</p>
+      </div>
+      <div class="logo-marquee reveal" id="logoMarquee" aria-label="Events we've cooked at">
+        <ul class="logo-track" id="logoTrack">
+          <li class="logo-tile"><span class="logo-text">Card Yard</span></li>
+          <li class="logo-tile"><span class="logo-text">The LinkUp Market</span></li>
+          <li class="logo-tile"><span class="logo-text">TCG &amp; Toy Show Mississauga</span></li>
+          <li class="logo-tile"><span class="logo-text">Ace Active Zone</span></li>
+          <li class="logo-tile"><span class="logo-text">Run the Hobby</span></li>
+        </ul>
+      </div>
+      <div class="events-cta reveal">
+        <p>Running an event? We'd love to be part of it.</p>
+        <a href="#book" class="btn btn-fire">Book Us for Your Event</a>
+      </div>
+    </section>
+
+    <!-- 4. BOOK US -->
+    <section class="book section" id="book" aria-labelledby="bookTitle">
+      <div class="book-head reveal">
+        <p class="kicker">Book Us</p>
+        <h2 class="display-xl" id="bookTitle">Bring the Smoke<br />to Your Next Event.</h2>
+        <p class="lede">From festivals to private gatherings, bring authentic smokehouse BBQ to your next event.</p>
+        <div class="hero-ctas">
+          <a href="#bookingForm" class="btn btn-fire btn-lg" id="bookJump">Book Us for Your Event</a>
+          <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener" data-ig-link>
+            <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+            Connect with us on Instagram to book
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="event-types reveal" id="eventTypeList">
+        <!-- Filled from site-config.js (eventTypes). This is the no-JavaScript fallback. -->
+        <li><span class="et-num">01</span><span class="et-name">Festivals &amp; Shows</span></li>
+        <li><span class="et-num">02</span><span class="et-name">Food Events</span></li>
+        <li><span class="et-num">03</span><span class="et-name">Private Parties</span></li>
+        <li><span class="et-num">04</span><span class="et-name">Corporate Events</span></li>
+        <li><span class="et-num">05</span><span class="et-name">Community Events</span></li>
+        <li><span class="et-num">06</span><span class="et-name">Pop-Up Events</span></li>
+      </ul>
+
+      <div class="book-form-wrap reveal">
+        <div class="book-form-intro">
+          <h3 class="display-sm">Tell us about your event</h3>
+          <p>Send the details and we'll get back to you by email to talk menu, numbers and availability.</p>
+          <p>Rather chat? <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener" data-ig-link>Send us a DM on Instagram</a> to book, or email <a href="mailto:ignitebbq.sf@gmail.com" data-email-link data-email-text>ignitebbq.sf@gmail.com</a>.</p>
         </div>
 
-        <h3>Herb Roasted Potatoes</h3>
-        <p>Well-seasoned potatoes tossed in a fresh herb medley, served with a side of grilled scallion aioli.</p>
-      </div>
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="field">
+            <label for="bkName">Name <span aria-hidden="true">*</span></label>
+            <input id="bkName" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="bkName-err" />
+            <p class="field-error" id="bkName-err"></p>
+          </div>
+          <div class="field">
+            <label for="bkEmail">Email <span aria-hidden="true">*</span></label>
+            <input id="bkEmail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="bkEmail-err" />
+            <p class="field-error" id="bkEmail-err"></p>
+          </div>
+          <div class="field">
+            <label for="bkPhone">Phone <span aria-hidden="true">*</span></label>
+            <input id="bkPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="bkPhone-err" />
+            <p class="field-error" id="bkPhone-err"></p>
+          </div>
+          <div class="field">
+            <label for="bkType">Event type <span aria-hidden="true">*</span></label>
+            <select id="bkType" name="eventType" required aria-describedby="bkType-err">
+              <option value="">Choose one</option>
+              <option>Festivals &amp; Shows</option>
+              <option>Food Events</option>
+              <option>Private Parties</option>
+              <option>Corporate Events</option>
+              <option>Community Events</option>
+              <option>Pop-Up Events</option>
+              <option>Something else</option>
+            </select>
+            <p class="field-error" id="bkType-err"></p>
+          </div>
+          <div class="field">
+            <label for="bkDate">Event date <span aria-hidden="true">*</span></label>
+            <input id="bkDate" name="eventDate" type="date" required aria-describedby="bkDate-err" />
+            <p class="field-error" id="bkDate-err"></p>
+          </div>
+          <div class="field">
+            <label for="bkGuests">Estimated guests <span aria-hidden="true">*</span></label>
+            <input id="bkGuests" name="guestCount" type="number" inputmode="numeric" min="1" max="100000" required aria-describedby="bkGuests-err" />
+            <p class="field-error" id="bkGuests-err"></p>
+          </div>
+          <div class="field field--full">
+            <label for="bkLocation">Location <span aria-hidden="true">*</span></label>
+            <input id="bkLocation" name="location" type="text" placeholder="Venue or city" required maxlength="200" aria-describedby="bkLocation-err" />
+            <p class="field-error" id="bkLocation-err"></p>
+          </div>
+          <div class="field field--full">
+            <label for="bkDetails">Additional details</label>
+            <textarea id="bkDetails" name="details" rows="4" maxlength="3000" placeholder="Timing, indoor or outdoor, dietary needs, anything else"></textarea>
+          </div>
 
-      <!-- SALAD -->
-      <div class="menu-card">
-        <div class="menu-img">
-          <img src="salad.jpg" alt="Seasonal garden slaw with Asian dressing" loading="lazy">
+          <!-- Spam trap: real visitors never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="bkCompany">Company</label>
+            <input id="bkCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-actions field--full">
+            <button type="submit" class="btn btn-fire btn-lg" id="bookSubmit">
+              <span class="btn-label">Send Booking Inquiry</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-note">Fields marked * are required.</p>
+          </div>
+
+          <div class="form-status field--full" id="bookStatus" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. CURATED GALLERY (edit gallery-config.js) -->
+    <section class="gallery section" id="gallery" aria-labelledby="galleryTitle">
+      <div class="gallery-head reveal">
+        <div>
+          <p class="kicker">Gallery</p>
+          <h2 class="display-lg" id="galleryTitle">Off The Smoker</h2>
+        </div>
+        <a href="https://www.instagram.com/ignitebbq.26/" class="text-link" target="_blank" rel="noopener" data-ig-link>
+          More on Instagram <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <noscript>
+          <img src="images/gallery-plating-800.webp" alt="Pitmaster lifting a glazed rack of ribs off the smoker" width="1200" height="1800" />
+          <img src="images/gallery-board-800.webp" alt="Board of beef ribs with potatoes, slaw and house BBQ sauce" width="1277" height="1800" />
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT + QR -->
+    <section class="contact section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-grid">
+        <div class="contact-main reveal">
+          <p class="kicker">Contact</p>
+          <h2 class="display-xl" id="contactTitle">Let's talk<br />smoke.</h2>
+
+          <ul class="contact-lines">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:ignitebbq.sf@gmail.com" class="contact-big" data-email-link data-email-text>ignitebbq.sf@gmail.com</a>
+            </li>
+            <li class="phone-line" data-phone-only hidden>
+              <span class="contact-label">Phone</span>
+              <a href="#" class="contact-big" data-phone-link data-phone-text></a>
+            </li>
+            <li>
+              <span class="contact-label">Instagram</span>
+              <a href="https://www.instagram.com/ignitebbq.26/" class="contact-big" target="_blank" rel="noopener" data-ig-link data-ig-text>@ignitebbq.26</a>
+            </li>
+          </ul>
+
+          <div class="contact-ctas">
+            <a href="#book" class="btn btn-fire btn-lg">Book Us for Your Event</a>
+            <a href="mailto:ignitebbq.sf@gmail.com" class="btn btn-ghost btn-lg" data-email-link>Email Us</a>
+            <a href="#" class="btn btn-ghost btn-lg" data-phone-link data-phone-only hidden>Call Us</a>
+          </div>
         </div>
 
-        <h3>Seasonal Salad</h3>
-        <p>Vibrant and colorful, dressed with our house-made Asian dressing to cleanse and refresh the palate — light and refreshing alongside the richness of the ribs and potatoes.</p>
+        <aside class="qr-panel reveal" aria-labelledby="qrTitle">
+          <p class="kicker">Order through Instagram</p>
+          <h3 class="display-sm" id="qrTitle">Scan to open our Instagram</h3>
+          <div class="qr-card">
+            <img src="qr-code.png" width="551" height="668" loading="lazy" alt="QR code that opens the Ignite BBQ Instagram profile, @ignitebbq.26" />
+          </div>
+          <p class="qr-help">Point your phone camera at the code to open <strong>@ignitebbq.26</strong> on Instagram, then DM us about orders, availability or your event.</p>
+          <a href="https://www.instagram.com/ignitebbq.26/" class="btn btn-fire btn-block" target="_blank" rel="noopener" data-ig-link>
+            <svg class="ig-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>
+            On your phone? Tap to open Instagram
+          </a>
+        </aside>
       </div>
-
-    </div>
-
-    <a href="order.html" class="order-link menu-order">
-      Order Now
-    </a>
-  </div>
-</section>
-
-<section class="gallery-section">
-  <p class="panel-kicker">Behind The Fire</p>
-  <h2>Off The Smoker</h2>
-
-  <div class="gallery-grid">
-    <div class="gallery-item">
-      <img src="gallery-plating.jpg" alt="Fresh smoked ribs coming off the grill" loading="lazy">
-    </div>
-    <div class="gallery-item">
-      <img src="gallery-board.jpg" alt="Full BBQ board with ribs, potatoes, slaw and sauce" loading="lazy">
-    </div>
-    <div class="gallery-item">
-      <img src="gallery-slicing.jpg" alt="Slicing smoked ribs on a cutting board" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <p>© 2026 Ignite BBQ</p>
-</footer>
+    </section>
   </main>
 
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Ignite BBQ" width="96" height="96" loading="lazy" />
+        <p>Real Flavor. Real Fire.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Order</h3>
+        <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener" data-ig-link>Order through Instagram</a>
+        <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener" data-ig-link data-ig-text>@ignitebbq.26</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="mailto:ignitebbq.sf@gmail.com" data-email-link data-email-text>ignitebbq.sf@gmail.com</a>
+        <a href="#" data-phone-link data-phone-text data-phone-only hidden></a>
+        <a href="#contact">All contact options</a>
+      </div>
+      <div class="footer-col">
+        <h3>Events</h3>
+        <a href="#book" class="btn btn-fire btn-sm">Book Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Ignite BBQ</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Mobile floating contact button -->
+  <div class="fab" id="fab">
+    <div class="fab-menu" id="fabMenu" hidden>
+      <a href="https://www.instagram.com/ignitebbq.26/" target="_blank" rel="noopener" data-ig-link>Order on Instagram</a>
+      <a href="#book">Book an event</a>
+      <a href="mailto:ignitebbq.sf@gmail.com" data-email-link>Email us</a>
+      <a href="#" data-phone-link data-phone-only hidden>Call us</a>
+    </div>
+    <button class="fab-btn" id="fabBtn" type="button" aria-expanded="false" aria-controls="fabMenu">
+      <span class="sr-only">Contact options</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    </button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="" />
+      <figcaption>
+        <span id="lbCaption"></span>
+        <a id="lbLink" href="#" target="_blank" rel="noopener">View on Instagram &rarr;</a>
+        <span class="lb-count" id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">&rarr;</button>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="gallery-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
